@@ -113,7 +113,10 @@ const server=http.createServer(async(req,res)=>{const url=new URL(req.url,'http:
    return send(res,404,{error:'Not found'});
   }
   let requested=decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname);const file=path.resolve(ROOT,'.'+requested);if(!file.startsWith(ROOT+path.sep)||!isPublic(requested))return notFound(res);
-  fs.readFile(file,(err,data)=>{if(err)return notFound(res);send(res,200,data,mime[path.extname(file)]||'application/octet-stream');});
+  // Pages, scripts and styles: browsers must check for a newer version every time, so updates reach visitors at once.
+  // Images can be kept for a day.
+  const ext=path.extname(file);const cache=['.png','.jpg','.webp','.svg','.ico'].includes(ext)?'public, max-age=86400':'no-cache';
+  fs.readFile(file,(err,data)=>{if(err)return notFound(res);send(res,200,data,mime[ext]||'application/octet-stream',{'Cache-Control':cache});});
  }catch(e){send(res,e.message==='Request too large'?413:400,{error:e.message==='Request too large'?e.message:'Unable to process request'});}
 });
 seedPortfolio();
