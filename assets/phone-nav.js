@@ -92,7 +92,8 @@
     var url = a.href;
     if (!pushed) { setOpenState(false); return; }
     e.preventDefault();
-    var go = function () { window.removeEventListener("popstate", go); location.href = url; };
+    var went = false;
+    var go = function () { window.removeEventListener("popstate", go); if (went) return; went = true; location.href = url; };
     window.addEventListener("popstate", go);
     pushed = false; setOpenState(false); history.back();
     setTimeout(go, 400);                     // in case the browser does not report the Back step

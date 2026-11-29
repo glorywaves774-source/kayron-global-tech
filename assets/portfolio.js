@@ -60,10 +60,10 @@
       const link = document.createElement('a');
       link.className = 'text-link portfolio-link';
       link.href = project.url;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
+      // Same tab, so the phone's Back button returns to this page (a new tab has no Back history).
+      link.rel = 'noopener';
       link.textContent = 'Open live system';
-      link.setAttribute('aria-label', 'Open ' + project.name + ' (opens in a new tab)');
+      link.setAttribute('aria-label', 'Open ' + project.name);
       article.classList.add('has-link');
       const arrow = document.createElement('span');
       arrow.textContent = '↗';
