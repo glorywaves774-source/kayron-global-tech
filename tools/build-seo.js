@@ -49,7 +49,7 @@ const pageUrl = f => f === 'index.html' ? SITE + '/' : `${SITE}/${f}`;
 const contactList = `<ul class="footer-contact" data-contact-details>`
   + `<li><span class="cd-label">Email</span><a href="mailto:${ORG.email}">${ORG.email}</a></li>`
   + `<li><span class="cd-label">Phone</span><a href="tel:${ORG.phone}">${ORG.phoneShow}</a></li>`
-  + `<li><span class="cd-label">WhatsApp</span><a href="https://wa.me/${ORG.whatsapp.slice(1)}" target="_blank" rel="noopener">${ORG.whatsappShow}</a></li>`
+  + `<li><span class="cd-label">WhatsApp</span><a href="https://wa.me/${ORG.whatsapp.slice(1)}">${ORG.whatsappShow}</a></li>`
   + `<li><span class="cd-label">Address</span><span>Riladep, P.M.B, Saboba, Northern Region, Ghana</span></li></ul>`;
 function staticContacts(html) {
   return html.replace(/<ul class="footer-contact" data-contact-details[^>]*>[\s\S]*?<\/ul>/, contactList);
@@ -105,6 +105,7 @@ for (const f of htmlFiles) {
   let html = read(f);
   if (pages[f]) html = setHead(html, { ...pages[f], url: pageUrl(f) });
   html = staticContacts(html);
+  html = html.replace(/(<a href="https:\/\/www\.facebook\.com\/[^"]*") target="_blank" rel="noopener"/g, '$1');
   html = html.replace('We are based in Accra, Ghana.', 'We are based in Saboba, Northern Region, Ghana.');
   html = footerLinks(html);
   html = addCss(html);
@@ -154,7 +155,7 @@ function page({ file, title, description, ld, main }) {
 }
 const cta = (h, btn) => `<section class="contact-cta"><div class="wrap cta-inner"><div><div class="eyebrow light">READY WHEN YOU ARE</div><h2>${h}</h2></div><a class="btn btn-light" href="contact.html">${btn} ↗</a></div></section>`;
 const faqHtml = faq => !faq || !faq.length ? '' : `<h2>Frequently asked questions</h2>\n<div class="seo-faq">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>`;
-const contactLine = `<p class="seo-contact">Call <a href="tel:${ORG.phone}">${ORG.phoneShow}</a>, WhatsApp <a href="https://wa.me/${ORG.whatsapp.slice(1)}" target="_blank" rel="noopener">${ORG.whatsappShow}</a> or email <a href="mailto:${ORG.email}">${ORG.email}</a>. Our office in Saboba is open ${ORG.hours}.</p>`;
+const contactLine = `<p class="seo-contact">Call <a href="tel:${ORG.phone}">${ORG.phoneShow}</a>, WhatsApp <a href="https://wa.me/${ORG.whatsapp.slice(1)}">${ORG.whatsappShow}</a> or email <a href="mailto:${ORG.email}">${ORG.email}</a>. Our office in Saboba is open ${ORG.hours}.</p>`;
 
 for (const s of services) {
   const others = services.filter(x => x !== s).map(x => `<a href="${x.file}">${esc(x.name)}</a>`).join(' · ');
