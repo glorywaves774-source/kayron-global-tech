@@ -16,7 +16,8 @@ const ORG = {
   name: 'Kayron Global Tech Services',
   phone: '+233539926867', phoneShow: '+233 53 992 6867',
   whatsapp: '+233596740151', whatsappShow: '+233 59 674 0151',
-  email: 'info@kayronglobaltech.com', city: 'Accra', region: 'Greater Accra', country: 'GH',
+  email: 'info@kayronglobaltech.com', street: 'Riladep, P.M.B', city: 'Saboba', region: 'Northern Region', country: 'GH',
+  hours: 'Monday to Friday, 8:30 am to 5:30 pm',
   facebook: 'https://www.facebook.com/profile.php?id=61596447551256'
 };
 
@@ -49,7 +50,7 @@ const contactList = `<ul class="footer-contact" data-contact-details>`
   + `<li><span class="cd-label">Email</span><a href="mailto:${ORG.email}">${ORG.email}</a></li>`
   + `<li><span class="cd-label">Phone</span><a href="tel:${ORG.phone}">${ORG.phoneShow}</a></li>`
   + `<li><span class="cd-label">WhatsApp</span><a href="https://wa.me/${ORG.whatsapp.slice(1)}" target="_blank" rel="noopener">${ORG.whatsappShow}</a></li>`
-  + `<li><span class="cd-label">Address</span><span>Accra, Ghana</span></li></ul>`;
+  + `<li><span class="cd-label">Address</span><span>Riladep, P.M.B, Saboba, Northern Region, Ghana</span></li></ul>`;
 function staticContacts(html) {
   return html.replace(/<ul class="footer-contact" data-contact-details[^>]*>[\s\S]*?<\/ul>/, contactList);
 }
@@ -73,7 +74,8 @@ const orgLd = {
   slogan: 'Innovative Solutions for a Digital World',
   description: pages['index.html'].description,
   email: ORG.email, telephone: ORG.phone,
-  address: { '@type': 'PostalAddress', addressLocality: ORG.city, addressRegion: ORG.region, addressCountry: ORG.country },
+  address: { '@type': 'PostalAddress', streetAddress: ORG.street, addressLocality: ORG.city, addressRegion: ORG.region, addressCountry: ORG.country },
+  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:30', closes: '17:30' }],
   areaServed: [{ '@type': 'Country', name: 'Ghana' }, 'West Africa'],
   priceRange: 'GHS',
   founder: { '@type': 'Person', name: 'John Kombian', jobTitle: 'Founder & Chief Executive Officer', image: SITE + '/assets/team/john-kombian.jpg' },
@@ -103,6 +105,7 @@ for (const f of htmlFiles) {
   let html = read(f);
   if (pages[f]) html = setHead(html, { ...pages[f], url: pageUrl(f) });
   html = staticContacts(html);
+  html = html.replace('We are based in Accra, Ghana.', 'We are based in Saboba, Northern Region, Ghana.');
   html = footerLinks(html);
   html = addCss(html);
   if (f === 'index.html') {
@@ -113,7 +116,7 @@ for (const f of htmlFiles) {
     // Home service cards go to the dedicated pages.
     for (const s of services) html = html.split(`href="services.html#${s.id}"`).join(`href="${s.file}"`);
     html = html.replace('<p class="hero-lead">Practical technology and creative digital solutions that help businesses move forward.</p>',
-      '<p class="hero-lead">Practical technology and creative digital solutions that help businesses move forward. A software, website and mobile app development company based in Accra, Ghana.</p>');
+      '<p class="hero-lead">Practical technology and creative digital solutions that help businesses move forward. A software, website and mobile app development company based in Saboba, Northern Region, Ghana, serving clients across the country.</p>');
   }
   if (f === 'services.html') {
     for (const s of services) {
@@ -151,7 +154,7 @@ function page({ file, title, description, ld, main }) {
 }
 const cta = (h, btn) => `<section class="contact-cta"><div class="wrap cta-inner"><div><div class="eyebrow light">READY WHEN YOU ARE</div><h2>${h}</h2></div><a class="btn btn-light" href="contact.html">${btn} ↗</a></div></section>`;
 const faqHtml = faq => !faq || !faq.length ? '' : `<h2>Frequently asked questions</h2>\n<div class="seo-faq">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>`;
-const contactLine = `<p class="seo-contact">Call <a href="tel:${ORG.phone}">${ORG.phoneShow}</a>, WhatsApp <a href="https://wa.me/${ORG.whatsapp.slice(1)}" target="_blank" rel="noopener">${ORG.whatsappShow}</a> or email <a href="mailto:${ORG.email}">${ORG.email}</a>.</p>`;
+const contactLine = `<p class="seo-contact">Call <a href="tel:${ORG.phone}">${ORG.phoneShow}</a>, WhatsApp <a href="https://wa.me/${ORG.whatsapp.slice(1)}" target="_blank" rel="noopener">${ORG.whatsappShow}</a> or email <a href="mailto:${ORG.email}">${ORG.email}</a>. Our office in Saboba is open ${ORG.hours}.</p>`;
 
 for (const s of services) {
   const others = services.filter(x => x !== s).map(x => `<a href="${x.file}">${esc(x.name)}</a>`).join(' · ');
@@ -196,7 +199,7 @@ for (const p of products) {
 <ul>${p.features.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
 ${p.pricing ? `<h2>Pricing</h2>\n<p>${esc(p.pricing)} Prices are in Ghana cedis. <a href="contact.html">Contact us</a> for organisations with many branches or special needs.</p>` : `<h2>Pricing</h2>\n<p>Pricing depends on the size of your organisation. <a href="contact.html">Contact us</a> for a quote.</p>`}
 <h2>Built and supported in Ghana</h2>
-<p>${esc(p.name)} is built, hosted and supported by Kayron Global Tech Services in Accra. Our team helps you set up, moves your existing records across and trains your staff. Need something it does not cover? We also build <a href="custom-software-development-ghana.html">custom software</a>.</p>
+<p>${esc(p.name)} is built, hosted and supported by Kayron Global Tech Services from our office in Saboba, Northern Region. Our team helps you set up, moves your existing records across and trains your staff. Need something it does not cover? We also build <a href="custom-software-development-ghana.html">custom software</a>.</p>
 ${contactLine}
 <p class="seo-related"><b>More products:</b> ${others}</p></article></section>
 ${cta(`See if ${esc(p.name)} is<br><em>right for you.</em>`, 'Talk to Kayron')}`

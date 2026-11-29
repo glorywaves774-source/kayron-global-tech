@@ -7,10 +7,10 @@ exports.SITE = 'https://kayronglobaltech.com';
 exports.pages = {
   'index.html': {
     title: 'Software & Web Development Company in Ghana | Kayron Global Tech',
-    description: 'Kayron Global Tech Services is a software, website and mobile app development company in Accra, Ghana, also offering digital marketing, ICT training and hosting.'
+    description: 'Kayron Global Tech Services is a software, website and mobile app development company in Saboba, Northern Region, Ghana, also offering digital marketing, ICT training and hosting.'
   },
   'about.html': {
-    title: 'About Us | Kayron Global Tech Services, Accra, Ghana',
+    title: 'About Us | Kayron Global Tech Services, Saboba, Ghana',
     description: 'Meet Kayron Global Tech Services, a Ghanaian technology company building software, websites and digital solutions for schools, churches, NGOs, hospitals and businesses.'
   },
   'services.html': {
@@ -26,7 +26,7 @@ exports.pages = {
     description: 'School management systems, NGO websites, clinic software and business platforms built by Kayron Global Tech Services for clients across Ghana.'
   },
   'contact.html': {
-    title: 'Contact Kayron Global Tech Services | Accra, Ghana',
+    title: 'Contact Kayron Global Tech Services | Saboba, Northern Region, Ghana',
     description: 'Talk to Kayron Global Tech Services about software, a website, a mobile app or digital marketing. Call +233 53 992 6867, WhatsApp +233 59 674 0151 or email info@kayronglobaltech.com.'
   }
 };
@@ -44,7 +44,7 @@ exports.services = [
     body: `
 <h2>Software that fits your work, not the other way round</h2>
 <p>Off-the-shelf software often forces an organisation to change how it works. We start the other way: we learn your processes, your reports, your approvals and the people who will use the system every day, then build software that fits them. The result is a system your staff actually use, with the records, payments and reports you need in one place.</p>
-<p>Kayron Global Tech Services is based in Accra and builds for organisations across Ghana and beyond. Our systems handle Ghanaian realities by default: Mobile Money payments, PAYE and SSNIT, SMS and WhatsApp notifications, and unreliable connections.</p>
+<p>Kayron Global Tech Services is based in Saboba in Ghana's Northern Region and builds for organisations across Ghana and beyond. Our systems handle Ghanaian realities by default: Mobile Money payments, PAYE and SSNIT, SMS and WhatsApp notifications, and unreliable connections.</p>
 <h2>What we build</h2>
 <ul>
 <li><strong>School management systems</strong>: admissions, student records, fees and Mobile Money payments, attendance, report cards, payroll and parent portals.</li>
