@@ -30,7 +30,8 @@ TESTIMONIALS
 Add real client quotes (with permission) in the admin dashboard. They appear on the home page under "Trusted by"; the testimonials block stays hidden until at least one exists.
 
 SEARCH ENGINES AND SHARING
-Every page has link-preview tags (assets/brand/share.jpg) and a canonical address; the home page describes the business for Google. robots.txt and sitemap.xml list the public pages. When you connect your own domain, replace https://kayron-global-tech.onrender.com in robots.txt, sitemap.xml and the page heads (SITE in the page builder) with the new address.
+The site's one official address is https://www.kayronglobaltech.com. Every page's canonical tag, link-preview tags, sitemap.xml and robots.txt use it. server.js sends a permanent (301) redirect from kayron-global-tech.onrender.com and kayronglobaltech.com to the same page on www, so Google only sees one address (set SITE_URL to change it; REDIRECT_HOSTS adds more hosts, comma-separated).
+Service pages (e.g. custom-software-development-ghana.html) and product pages (e.g. churchplus.html) are built by tools/build-seo.js from tools/seo-content.js, which also sets page titles and descriptions, the business details for Google (structured data), the phone/address in the footer and sitemap.xml. The server runs it automatically every time it starts, so a deploy is all that is needed after editing tools/seo-content.js (you can also run it by hand: node tools/build-seo.js).
 
 SECURITY NOTES
 The server only serves the public pages, /assets/, robots.txt and sitemap.xml; every other path gets the branded 404 page. The contact form limit counts each visitor separately using Cloudflare's CF-Connecting-IP header on Render, and a hidden spam-trap field quietly drops bot submissions.

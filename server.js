@@ -60,11 +60,21 @@ function applyContentUpdates(){let list=[];try{list=JSON.parse(fs.readFileSync(p
 const hits=new Map();setInterval(()=>{const now=Date.now();for(const [k,a] of hits){const r=a.filter(t=>now-t<60000);if(r.length)hits.set(k,r);else hits.delete(k);}},300000).unref();function limited(ip){const now=Date.now(),a=(hits.get(ip)||[]).filter(t=>now-t<60000);a.push(now);hits.set(ip,a);return a.length>8;}
 async function notify(item){if(!RESEND_KEY||!EMAIL_FROM)return false;const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:`Bearer ${RESEND_KEY}`,'Content-Type':'application/json'},body:JSON.stringify({from:EMAIL_FROM,to:[EMAIL_TO],reply_to:item.email,subject:`Website enquiry: ${item.service}`,text:`Name: ${item.name}\nEmail: ${item.email}\nService: ${item.service}\n\n${item.message}`})});return r.ok;}
 // Public files: the site's pages, everything under /assets/, and the search-engine files. Nothing else in the project folder is served.
-const PUBLIC_PAGES=new Set(['/index.html','/about.html','/services.html','/products.html','/portfolio.html','/contact.html','/privacy.html','/admin.html','/404.html','/robots.txt','/sitemap.xml']);
+// Build the service/product pages and search-engine tags (tools/build-seo.js). A failure here must never stop the site.
+try{require('./tools/build-seo.js');console.log('SEO pages built');}catch(e){console.warn('SEO build skipped:',e.message);}
+// Every .html page in the project folder (including the service and product pages built by tools/build-seo.js).
+const PUBLIC_PAGES=new Set([...fs.readdirSync(ROOT).filter(f=>f.endsWith('.html')).map(f=>'/'+f),'/robots.txt','/sitemap.xml']);
 function isPublic(p){return PUBLIC_PAGES.has(p)||(p.startsWith('/assets/')&&!p.includes('..'));}
 function notFound(res){fs.readFile(path.join(ROOT,'404.html'),(err,data)=>err?send(res,404,'Not found','text/plain; charset=utf-8'):send(res,404,data,'text/html; charset=utf-8'));}
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.txt':'text/plain; charset=utf-8','.xml':'application/xml; charset=utf-8','.json':'application/json; charset=utf-8','.ico':'image/x-icon'};
+// Search engines should see one address only. Visits to the Render address or the bare domain get a
+// permanent redirect to the same page on SITE_URL. The health check is left alone so Render can still reach it.
+const SITE_URL=(process.env.SITE_URL||'https://www.kayronglobaltech.com').replace(/\/+$/,'');
+const SITE_HOST=new URL(SITE_URL).host;
+const REDIRECT_HOSTS=new Set(['kayronglobaltech.com','kayron-global-tech.onrender.com',...String(process.env.REDIRECT_HOSTS||'').split(',').map(h=>h.trim().toLowerCase()).filter(Boolean)]);
+function canonicalRedirect(req,res,url){const host=String(req.headers.host||'').toLowerCase().replace(/:\d+$/,'');if(host===SITE_HOST||!REDIRECT_HOSTS.has(host)||url.pathname==='/api/health')return false;if(req.method!=='GET'&&req.method!=='HEAD')return false;res.writeHead(301,{Location:SITE_URL+(url.pathname==='/index.html'?'/':url.pathname)+url.search,'Cache-Control':'public, max-age=86400'});res.end();return true;}
 const server=http.createServer(async(req,res)=>{const url=new URL(req.url,'http://localhost');const ip=clientIp(req);
+ if(canonicalRedirect(req,res,url))return;
  try{
   if(req.method==='POST'&&!sameOrigin(req))return send(res,403,{error:'Request origin rejected'});
   if(url.pathname==='/api/health'&&req.method==='GET')return send(res,200,{ok:true});
