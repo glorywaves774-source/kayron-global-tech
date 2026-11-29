@@ -177,7 +177,7 @@ ${cta(`Let’s talk about your<br><em>${esc(s.name.toLowerCase())} project.</em>
 }
 
 for (const p of products) {
-  const visit = p.url ? `<a class="btn btn-primary" href="${p.url}" target="_blank" rel="noopener">${p.trial ? 'Start your ' + esc(p.trial.toLowerCase()) : 'Visit ' + esc(p.name)} <span>↗</span></a>`
+  const visit = p.url ? `<a class="btn btn-primary" href="${p.url}">${p.trial ? 'Start your ' + esc(p.trial.toLowerCase()) : 'Visit ' + esc(p.name)} <span>↗</span></a>`
     : `<a class="btn btn-primary" href="contact.html">Register your interest <span>↗</span></a>`;
   const others = products.filter(x => x !== p).map(x => `<a href="${x.file}">${esc(x.name)}</a>`).join(' · ');
   const app = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: p.name, applicationCategory: p.category, operatingSystem: 'Web browser, Android, iOS, Windows, macOS',
