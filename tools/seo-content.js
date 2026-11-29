@@ -1,7 +1,7 @@
 'use strict';
 // Content for the search-engine pages. Edit here, then run: node tools/build-seo.js
 
-exports.SITE = 'https://www.kayronglobaltech.com';
+exports.SITE = 'https://kayronglobaltech.com';
 
 // Titles and descriptions for the existing pages.
 exports.pages = {
