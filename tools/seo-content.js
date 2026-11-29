@@ -27,7 +27,7 @@ exports.pages = {
   },
   'contact.html': {
     title: 'Contact Kayron Global Tech Services | Saboba, Northern Region, Ghana',
-    description: 'Talk to Kayron Global Tech Services about software, a website, a mobile app or digital marketing. Call +233 53 992 6867, WhatsApp +233 59 674 0151 or email info@kayronglobaltech.com.'
+    description: 'Talk to Kayron Global Tech Services about software, a website, a mobile app or digital marketing. Call 053 992 6867 or 055 674 0151 (WhatsApp) or email info@kayronglobaltech.com.'
   }
 };
 

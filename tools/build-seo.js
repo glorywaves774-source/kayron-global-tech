@@ -15,9 +15,9 @@ const today = '2026-11-29'; // update when page content changes
 const ORG = {
   name: 'Kayron Global Tech Services',
   phone: '+233539926867', phoneShow: '+233 53 992 6867',
-  whatsapp: '+233596740151', whatsappShow: '+233 59 674 0151',
+  whatsapp: '+233556740151', whatsappShow: '+233 55 674 0151',
   email: 'info@kayronglobaltech.com', street: 'Riladep, P.M.B', city: 'Saboba', region: 'Northern Region', country: 'GH',
-  hours: 'Monday to Friday, 8:30 am to 5:30 pm',
+  hours: 'Monday to Saturday, 8:30 am to 5:30 pm',
   facebook: 'https://www.facebook.com/profile.php?id=61596447551256'
 };
 
@@ -75,7 +75,7 @@ const orgLd = {
   description: pages['index.html'].description,
   email: ORG.email, telephone: ORG.phone,
   address: { '@type': 'PostalAddress', streetAddress: ORG.street, addressLocality: ORG.city, addressRegion: ORG.region, addressCountry: ORG.country },
-  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:30', closes: '17:30' }],
+  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '08:30', closes: '17:30' }],
   areaServed: [{ '@type': 'Country', name: 'Ghana' }, 'West Africa'],
   priceRange: 'GHS',
   founder: { '@type': 'Person', name: 'John Kombian', jobTitle: 'Founder & Chief Executive Officer', image: SITE + '/assets/team/john-kombian.jpg' },
