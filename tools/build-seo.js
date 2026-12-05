@@ -189,7 +189,7 @@ for (const p of products) {
     file: p.file, title: p.title, description: p.description,
     ld: [app, crumbs(p.name, { ...p, parent: ['Products', 'products.html'] })],
     main: `<nav class="seo-crumbs wrap" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="products.html">Products</a> / <span>${esc(p.name)}</span></nav>
-<section class="page-hero wrap"><div class="eyebrow">${esc(p.name.toUpperCase())} · BY KAYRON</div><h1>${esc(p.name)}<br><em>${esc(p.tagline)}</em></h1><p>${esc(p.who)}</p><div class="hero-actions">${visit}<a class="text-link" href="contact.html">Talk to our team <span>→</span></a></div></section>
+<section class="page-hero wrap"><div class="eyebrow">${esc(p.name.toUpperCase())} · BY KAYRON</div><h1>${esc(p.name)}<br><em>${esc(p.tagline)}</em></h1><p>${esc(p.who)}</p><div class="hero-actions">${visit}${p.deck ? `<a class="text-link" href="${p.deck}">See the pitch deck <span>→</span></a>` : ''}<a class="text-link" href="contact.html">Talk to our team <span>→</span></a></div></section>
 <section class="section wrap"><article class="seo-article">
 <figure class="seo-shot"><img src="assets/work/${p.shot}-desktop.webp" alt="${esc(p.name)} ${esc(strip(p.tagline).replace(/\.$/, '').toLowerCase())} screen" width="960" height="600" loading="eager" decoding="async"></figure>
 <h2>What is ${esc(p.name)}?</h2>
@@ -208,6 +208,6 @@ ${cta(`See if ${esc(p.name)} is<br><em>right for you.</em>`, 'Talk to Kayron')}`
 }
 
 // ---------- sitemap and server page list ----------
-const all = ['index.html', 'about.html', 'services.html', ...services.map(s => s.file), 'products.html', ...products.map(p => p.file), 'portfolio.html', 'contact.html', 'privacy.html'];
+const all = ['index.html', 'about.html', 'services.html', ...services.map(s => s.file), 'products.html', ...products.map(p => p.file), ...products.filter(p => p.deck).map(p => p.deck), 'portfolio.html', 'contact.html', 'privacy.html'];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map(f => `  <url><loc>${pageUrl(f)}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 if (require.main === module) console.log(`Updated ${htmlFiles.length} pages, built ${services.length + products.length} new pages, sitemap has ${all.length} addresses.`);
