@@ -271,7 +271,7 @@ exports.products = [
     features: ['Double-entry accounting', 'Quotes, invoices, receipts and statements', 'Payroll with Ghana PAYE and SSNIT built in', 'Mobile Money', 'Presets for more than 25 countries', 'Works online, on a phone or on one shop computer'],
     pricing: '30-day free trial.' },
   { anchor: 'kendra', file: 'kendra-school-management.html', name: 'KENDRA', category: 'EducationalApplication', trial: '30-day free trial',
-    url: 'https://kendra-474w.onrender.com', shot: 'kendra',
+    url: 'https://kendra-474w.onrender.com', shot: 'kendra', deck: 'kendra-pitch.html',
     title: 'KENDRA: School Management Software in Ghana | Kayron Global Tech',
     description: 'KENDRA school management system, Crèche to SHS 3: admissions, pupil records, fees and Mobile Money, attendance, BECE and WASSCE report cards, payroll and a parent portal. 30-day free trial.',
     tagline: 'School management software.',
