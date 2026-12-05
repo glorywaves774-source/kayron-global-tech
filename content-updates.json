@@ -95,5 +95,32 @@
         "KENDRA"
       ]
     }
+  },
+  {
+    "id": "2026-12-05-kings-gate-payroll-records",
+    "project": {
+      "name": "Kings Gate International School",
+      "project": "School Management System",
+      "client": "Kings Gate International School",
+      "industry": "Education",
+      "service": "Custom Software Development",
+      "description": "Kayron Global Tech Services designed, built and keeps developing the School Management System for Kings Gate International School in Saboba, from Creche to Basic 9.\n\nStaff manage pupils, admissions, classes, attendance, assessments and GES-style report cards, with BECE index numbers and results analysis for Basic 9. Finance covers fee invoices, receipts, statements of account, arrears, write-offs, scholarships, Mobile Money payments and payroll with automatic GRA PAYE and salary bank advice letters. SSNIT (Tier 1 and Tier 2) and GRA tax records show each month's schedule, payments and what is still due, with the annual tax deduction schedule. Every staff member sees and prints their own payslips, and the office prints one or all of them.\n\nParents have a portal for results, fees, notes and assignments, and can message their child's teacher. The school sends automatic fee reminders and results by SMS or WhatsApp. Teachers write lesson plans for the headteacher's approval, print the monthly attendance register and keep the computer laboratory records; the head prints the Annual School Census summary and promotes classes at the end of the year. Wrongly entered marks are deleted with a reason: teachers ask and an administrator approves. The dashboard shows staff numbers by sex and by teaching and non-teaching roles.\n\nNew users get their install link by WhatsApp, SMS or email, or scan a QR code. It works on phones and computers, keeps working offline and syncs when the internet returns, and protects accounts with two-step sign-in, role-based access, an audit log and daily backups.",
+      "url": "https://kings-gate-school-system.onrender.com"
+    }
+  },
+  {
+    "id": "2026-12-05-kendra-15-8",
+    "project": {
+      "name": "KENDRA School Management",
+      "project": "School Management Platform (SaaS)",
+      "client": "Kayron Global Tech Services (own product)",
+      "industry": "Education",
+      "service": "Software Development",
+      "description": "KENDRA is our subscription school management platform: many schools share one installation, each with its own separate database, backed up every day. Schools sign up for a 30-day free trial and choose a plan priced by number of pupils.\n\nIt covers Creche to SHS 3: pupil records and admissions with photo ID, fees, invoices, receipts and Mobile Money, attendance, report cards with BECE and WASSCE grades and aggregates, staff, payroll, leave, library and inventory, and a portal for parents and pupils with SMS and email messages.\n\nThe latest version adds parent–teacher messages, lesson plans, notes and assignments, automatic fee reminders and results by SMS or WhatsApp, statements of account, automatic Ghana PAYE with bank advice letters, end-of-year promotion, the attendance register, the school census summary, two-step sign-in, ID cards, the computer laboratory, day and boarding records, BECE results analysis, offline use that syncs when the internet returns, SSNIT and GRA tax records for schools in Ghana, payslips every staff member can see and print, correcting wrongly entered marks with a reason, install links sent by WhatsApp, SMS or email with a QR code, and staff numbers on the dashboard. It works in English and French, has light and dark modes, installs as an app and lets each school invite other schools with its own share link.",
+      "url": "https://kendra-474w.onrender.com",
+      "match": [
+        "KENDRA"
+      ]
+    }
   }
 ]
