@@ -71,7 +71,7 @@ try{require('./tools/build-seo.js');console.log('SEO pages built');}catch(e){con
 const PUBLIC_PAGES=new Set([...fs.readdirSync(ROOT).filter(f=>f.endsWith('.html')).map(f=>'/'+f),'/robots.txt','/sitemap.xml']);
 function isPublic(p){return PUBLIC_PAGES.has(p)||(p.startsWith('/assets/')&&!p.includes('..'));}
 function notFound(res){fs.readFile(path.join(ROOT,'404.html'),(err,data)=>err?send(res,404,'Not found','text/plain; charset=utf-8'):send(res,404,data,'text/html; charset=utf-8'));}
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.txt':'text/plain; charset=utf-8','.xml':'application/xml; charset=utf-8','.json':'application/json; charset=utf-8','.ico':'image/x-icon'};
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2','.txt':'text/plain; charset=utf-8','.xml':'application/xml; charset=utf-8','.json':'application/json; charset=utf-8','.ico':'image/x-icon'};
 // Search engines should see one address only. Visits to the Render address or www get a
 // permanent redirect to the same page on SITE_URL. The health check is left alone so Render can still reach it.
 const SITE_URL=(process.env.SITE_URL||'https://kayronglobaltech.com').replace(/\/+$/,'');
