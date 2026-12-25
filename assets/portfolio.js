@@ -9,47 +9,67 @@
     try { const u = new URL(value); return u.protocol === 'https:' || u.protocol === 'http:'; } catch { return false; }
   }
 
-  // Screens we have pictures of, matched on the project name.
-  const SHOTS = [[/zentava|oims/i, 'oims'], [/mindi/i, 'mindi'], [/aviel/i, 'aviel'], [/nestora/i, 'nestora'], [/ayron/i, 'ayron'], [/kendra/i, 'kendra'],
-    [/holido/i, 'holido'], [/his grace/i, 'hisgrace'], [/kings gate/i, 'kingsgate'], [/fr\.? joseph/i, 'frjoseph'], [/divine destiny/i, 'clinic'],
-    [/ncri/i, 'ncri'], [/ai workforce/i, 'aiworkforce'], [/churchplus/i, 'churchplus'], [/projectsphere/i, 'projectsphere'], [/skillbridge/i, 'portia'],
-    [/shopflow/i, 'shopflow'], [/kayron host/i, 'kayronhost']];
+  function card(project, index) {
+    const article = document.createElement('article');
+    article.className = 'portfolio-card';
 
-  function el(tag, className, text) {
-    const e = document.createElement(tag);
-    if (className) e.className = className;
-    if (text) e.textContent = text;
-    return e;
-  }
+    const number = document.createElement('span');
+    number.className = 'card-index';
+    number.textContent = String(index + 1).padStart(2, '0');
 
-  function card(project) {
-    const article = el('article', 'work');
-    const shot = SHOTS.find(([re]) => re.test(project.name));
-    if (shot) {
-      const img = el('img');
-      img.src = 'assets/work/' + shot[1] + '-desktop.webp';
-      img.alt = project.name + ' on a computer screen';
-      img.width = 960; img.height = 600; img.loading = 'lazy';
-      article.append(img);
+    const title = document.createElement('h2');
+    title.textContent = project.name;
+
+    article.append(number, title);
+
+    if (project.project) {
+      const sub = document.createElement('p');
+      sub.className = 'portfolio-project';
+      sub.textContent = project.project;
+      article.append(sub);
     }
-    const text = el('div', 'work-text');
-    text.append(el('h2', '', project.name));
-    if (project.project) text.append(el('p', 'work-kind', project.project));
-    const paras = String(project.description || '').split(/\n\s*\n/).filter(Boolean);
-    if (paras.length) text.append(el('p', '', paras[0]));
-    if (paras.length > 1) {
-      const more = el('details');
-      more.append(el('summary', '', 'More about this project'));
-      paras.slice(1).forEach((x) => more.append(el('p', '', x)));
-      text.append(more);
+    const tags = [['Industry', project.industry], ['Service', project.service]].filter((t) => t[1]);
+    if (tags.length) {
+      const ul = document.createElement('ul');
+      ul.className = 'portfolio-tags';
+      tags.forEach(([label, value]) => {
+        const li = document.createElement('li');
+        li.title = label;
+        li.textContent = value;
+        ul.append(li);
+      });
+      article.append(ul);
     }
+
+    if (project.description) {
+      const desc = document.createElement('p');
+      desc.textContent = project.description;
+      article.append(desc);
+    }
+
+    if (project.client) {
+      const client = document.createElement('p');
+      client.className = 'portfolio-client';
+      const label = document.createElement('span');
+      label.textContent = 'Client';
+      client.append(label, document.createTextNode(' ' + project.client));
+      article.append(client);
+    }
+
     if (project.url && isWebLink(project.url)) {
-      const p = el('p'), link = el('a', 'link', 'Open ' + project.name);
+      const link = document.createElement('a');
+      link.className = 'text-link portfolio-link';
       link.href = project.url;
-      link.rel = 'noopener';   // same tab, so the phone's Back button returns to this page
-      p.append(link); text.append(p);
+      // Same tab, so the phone's Back button returns to this page (a new tab has no Back history).
+      link.rel = 'noopener';
+      link.textContent = 'Open live system';
+      link.setAttribute('aria-label', 'Open ' + project.name);
+      article.classList.add('has-link');
+      const arrow = document.createElement('span');
+      arrow.textContent = '↗';
+      link.append(arrow);
+      article.append(link);
     }
-    article.append(text);
     return article;
   }
 
@@ -58,8 +78,9 @@
     .then((data) => {
       const projects = Array.isArray(data.projects) ? data.projects : [];
       grid.replaceChildren();
-      if (!projects.length) { grid.hidden = true; empty.hidden = false; return; }
-      projects.forEach((p) => grid.append(card(p)));
+      if (!projects.length) { grid.hidden = true; empty.hidden = false; if (window.kayronReveal) window.kayronReveal([empty]); return; }
+      projects.forEach((p, i) => grid.append(card(p, i)));
+      if (window.kayronReveal) window.kayronReveal(grid.children);
     })
     .catch(() => {
       grid.replaceChildren();

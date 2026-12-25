@@ -38,7 +38,8 @@ exports.services = [
     name: 'Custom Software Development',
     title: 'Custom Software Development Company in Ghana | Kayron Global Tech',
     description: 'Custom software, management systems and IT solutions built in Ghana for schools, churches, NGOs, hospitals, hotels and businesses. Talk to Kayron Global Tech Services.',
-    h1: 'Custom software development in Ghana',
+    eyebrow: 'SOFTWARE DEVELOPMENT · GHANA',
+    h1: 'Custom software development<br><em>in Ghana.</em>',
     lead: 'We design and build software around the way your organisation actually works, from a single workflow tool to a full management system used across many branches.',
     body: `
 <h2>Software that fits your work, not the other way round</h2>
@@ -73,7 +74,8 @@ exports.services = [
     name: 'Website & Mobile App Development',
     title: 'Website & Mobile App Development in Ghana | Kayron Global Tech',
     description: 'Professional websites, web applications and mobile apps for businesses, schools, churches and NGOs in Ghana. Fast, mobile-friendly and easy to update.',
-    h1: 'Website and mobile app development in Ghana',
+    eyebrow: 'WEB & MOBILE · GHANA',
+    h1: 'Website and mobile app development<br><em>in Ghana.</em>',
     lead: 'Fast, mobile-friendly websites and apps that help your organisation look professional, reach more people and serve them online.',
     body: `
 <h2>Websites built to be found and used</h2>
@@ -107,7 +109,8 @@ exports.services = [
     name: 'Digital Marketing & Branding',
     title: 'Digital Marketing & Branding Agency in Ghana | Kayron Global Tech',
     description: 'Brand identity, logo design, social media content, digital campaigns and search visibility for businesses and organisations in Ghana.',
-    h1: 'Digital marketing and branding in Ghana',
+    eyebrow: 'MARKETING & BRANDING · GHANA',
+    h1: 'Digital marketing and branding<br><em>in Ghana.</em>',
     lead: 'Clear brand identities and digital communication that help the right people find you, trust you and get in touch.',
     body: `
 <h2>Look professional everywhere people meet you</h2>
@@ -132,7 +135,8 @@ exports.services = [
     name: 'ICT Consultancy & Training',
     title: 'ICT Consultancy & Training in Ghana | Kayron Global Tech Services',
     description: 'ICT needs assessments, technology advice, digital skills training and ICT capacity building for organisations, schools and NGOs in Ghana.',
-    h1: 'ICT consultancy and training in Ghana',
+    eyebrow: 'ICT CONSULTANCY & TRAINING · GHANA',
+    h1: 'ICT consultancy and training<br><em>in Ghana.</em>',
     lead: 'Independent advice on which technology to adopt, and practical training so your people can use it with confidence.',
     body: `
 <h2>Make better technology decisions</h2>
@@ -161,7 +165,8 @@ exports.services = [
     name: 'Cloud Hosting, Maintenance & Support',
     title: 'Website Hosting, Maintenance & IT Support in Ghana | Kayron Global Tech',
     description: 'Cloud hosting, backups, monitoring, updates and support for websites and systems in Ghana, plus Kayron Host for domains, hosting and business email.',
-    h1: 'Cloud hosting, maintenance and support',
+    eyebrow: 'HOSTING & SUPPORT · GHANA',
+    h1: 'Cloud hosting, maintenance<br><em>and support.</em>',
     lead: 'We keep your website or system online, secure and up to date after launch, so you can focus on your work.',
     body: `
 <h2>Your system, looked after</h2>
