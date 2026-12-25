@@ -57,6 +57,11 @@ function applyContentUpdates(){let list=[];try{list=JSON.parse(fs.readFileSync(p
    if(name&&quote&&!db.testimonials.some(t=>t.quote===quote))db.testimonials.push({id:crypto.randomUUID(),name,role,quote,createdAt:new Date().toISOString()});}
   db.appliedUpdates.push(u.id);changed=true;}
  if(changed)save();}
+// Apps that moved to a new address: link-moves.json maps old host to new host. Saved project links that still
+// use an old host are updated on every start; the rest of the link and all other project details are kept.
+function moveProjectLinks(){let moves;try{moves=JSON.parse(fs.readFileSync(path.join(ROOT,'link-moves.json'),'utf8'));}catch(e){console.warn('Link moves not loaded:',e.message);return;}
+ let changed=false;for(const p of db.projects||[]){if(!p.url)continue;try{const u=new URL(p.url);if(Object.hasOwn(moves,u.hostname)){u.hostname=moves[u.hostname];p.url=u.href;changed=true;}}catch{}}
+ if(changed)save();}
 const hits=new Map();setInterval(()=>{const now=Date.now();for(const [k,a] of hits){const r=a.filter(t=>now-t<60000);if(r.length)hits.set(k,r);else hits.delete(k);}},300000).unref();function limited(ip){const now=Date.now(),a=(hits.get(ip)||[]).filter(t=>now-t<60000);a.push(now);hits.set(ip,a);return a.length>8;}
 async function notify(item){if(!RESEND_KEY||!EMAIL_FROM)return false;const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:`Bearer ${RESEND_KEY}`,'Content-Type':'application/json'},body:JSON.stringify({from:EMAIL_FROM,to:[EMAIL_TO],reply_to:item.email,subject:`Website enquiry: ${item.service}`,text:`Name: ${item.name}\nEmail: ${item.email}\nService: ${item.service}\n\n${item.message}`})});return r.ok;}
 // Public files: the site's pages, everything under /assets/, and the search-engine files. Nothing else in the project folder is served.
@@ -120,5 +125,5 @@ const server=http.createServer(async(req,res)=>{const url=new URL(req.url,'http:
  }catch(e){send(res,e.message==='Request too large'?413:400,{error:e.message==='Request too large'?e.message:'Unable to process request'});}
 });
 seedPortfolio();
-applyContentUpdates();
+applyContentUpdates();moveProjectLinks();
 server.listen(PORT,()=>console.log(`Kayron site running on ${PORT}`));
