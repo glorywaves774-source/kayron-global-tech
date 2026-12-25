@@ -26,6 +26,9 @@ Phone, WhatsApp and address shown on the Contact page and footer come from asset
 CONTENT UPDATES
 content-updates.json holds one-time updates (project details, testimonials). Each has an id and is applied once on start-up; later admin edits are never overwritten. Projects can also be edited in the admin (Edit button).
 
+MOVED APPS
+link-moves.json maps an app's old host to its new one (for example Render to AWS). On start-up, saved project links that use an old host are switched to the new one.
+
 TESTIMONIALS
 Add real client quotes (with permission) in the admin dashboard. They appear on the home page under "Trusted by"; the testimonials block stays hidden until at least one exists.
 
