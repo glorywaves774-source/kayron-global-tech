@@ -1,19 +1,16 @@
 /* Small site widgets: floating WhatsApp button, spam trap, 404 page. */
 .wa-float{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:1400;
-  display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 18px 0 14px;border-radius:28px;color:#fff;font:700 14px/1 'DM Sans',sans-serif;
-  background:linear-gradient(135deg,#1faa53,#25d366);border:1px solid rgba(255,255,255,.3);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 30px -10px rgba(18,140,70,.75);transition:transform .3s var(--ease),box-shadow .3s}
+  display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 16px 0 12px;border-radius:8px;color:#fff;font:700 14px/1 'DM Sans',sans-serif;
+  background:#0b7a3e;border:1px solid rgba(255,255,255,.3);
+  transition:transform .3s var(--ease),box-shadow .3s}
 .wa-float svg{width:28px;height:28px;flex:0 0 28px}
-.wa-float:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 36px -10px rgba(18,140,70,.9),0 0 0 6px rgba(37,211,102,.16)}
+.wa-float:hover{background:#086432}
 .wa-float:active{transform:scale(.95)}
-.wa-float::after{content:"";position:absolute;inset:-4px;border-radius:inherit;border:2px solid rgba(37,211,102,.55);animation:wa-ping 2.6s ease-out infinite;pointer-events:none}
-@keyframes wa-ping{0%{opacity:.9;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.18)}}
 html.pn-open .wa-float{visibility:hidden}
 @media (max-width:760px){
   .wa-float{bottom:calc(88px + env(safe-area-inset-bottom));right:14px;width:54px;height:54px;padding:0;justify-content:center}
   .wa-float .wa-text{display:none}
 }
-@media (prefers-reduced-motion:reduce){.wa-float::after{animation:none}}
 @media print{.wa-float{display:none!important}}
 /* spam trap: hidden from people, filled in only by bots */
 .hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
@@ -23,18 +20,16 @@ html.pn-open .wa-float{visibility:hidden}
 .footer-social{display:flex;gap:10px}
 .footer-social a{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;color:#e6eefa;background:rgba(255,255,255,.08);
   border:1px solid rgba(255,255,255,.14);transition:transform .3s var(--ease),background .3s,color .3s}
-.footer-social a:hover{transform:translateY(-3px);background:#1877f2;color:#fff;border-color:transparent}
+.footer-social a:hover{background:#1877f2;color:#fff;border-color:transparent}
 .footer-social svg{width:20px;height:20px}
 /* About: leadership */
 .team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,320px));gap:18px}
-.team-card{overflow:hidden;padding:0;background:var(--glass-hi),var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
-  border:1px solid var(--glass-edge);border-radius:var(--r);box-shadow:var(--shadow);transition:transform .35s var(--ease),box-shadow .35s}
-.team-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lift)}
-.team-card picture{display:block;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(160deg,#dfe9f7,#c7d8f0)}
+.team-card{overflow:hidden;padding:0;background:var(--panel);
+  border:1px solid var(--edge);border-radius:var(--r);transition:transform .35s var(--ease),box-shadow .35s}
+.team-card picture{display:block;overflow:hidden;aspect-ratio:4/5;background:#fff}
 .team-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .8s var(--ease)}
-.team-card:hover .team-photo{transform:scale(1.04)}
 .team-info{padding:20px 22px 22px;position:relative}
-.team-info::before{content:"";position:absolute;top:0;left:22px;width:40px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--orange),var(--orange-soft));transform:translateY(-50%)}
+.team-info::before{content:"";position:absolute;top:0;left:22px;width:40px;height:4px;border-radius:4px;background:var(--orange);transform:translateY(-50%)}
 .team-info h3{font-size:21px;margin:6px 0 2px}
 .team-role{margin:0 0 14px;font-size:14px;font-weight:700;color:var(--accent)}
 @media (max-width:600px){.team-grid{grid-template-columns:1fr}.team-card{max-width:420px}}
@@ -49,21 +44,21 @@ html.pn-open .wa-float{visibility:hidden}
 @media (max-width:700px){.team-card:only-child{grid-template-columns:1fr}.team-card:only-child .team-info{padding:24px 22px}.team-actions .btn{width:100%}}
 /* founder profile */
 .team-card:only-child{align-items:start}
-.team-card:only-child picture{aspect-ratio:4/5;margin:28px 0 28px 28px;border-radius:18px;box-shadow:0 18px 36px -18px rgba(11,45,99,.5)}
+.team-card:only-child picture{aspect-ratio:4/5;margin:28px 0 28px 28px;border-radius:8px;}
 .team-bio p{color:var(--muted);font-size:15px;margin:0 0 14px}
 .tp-label{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--soft);margin-bottom:10px}
 .team-philosophy{margin:22px 0 18px}
 .team-philosophy ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .team-philosophy li{padding:8px 14px;border-radius:12px;font-weight:700;font-size:14px;color:var(--heading);
-  background:linear-gradient(135deg,var(--accent-soft),color-mix(in srgb,var(--au-4) 14%,transparent));border:1px solid var(--glass-edge)}
-.team-vision{margin:0 0 26px;padding:18px 20px 18px 22px;border-radius:16px;border-left:4px solid var(--orange);
-  background:var(--glass-soft);font:600 17px/1.55 'Manrope',sans-serif;color:var(--heading)}
-@media (max-width:700px){.team-card:only-child picture{margin:0;border-radius:0;box-shadow:none}.team-vision{font-size:16px}}
+  background:var(--accent-soft);border:1px solid var(--edge)}
+.team-vision{margin:0 0 26px;padding:18px 20px 18px 22px;border-radius:0;border-left:4px solid var(--orange);
+  background:var(--panel-soft);font:600 17px/1.55 'Manrope',sans-serif;color:var(--heading)}
+@media (max-width:700px){.team-card:only-child picture{margin:0;border-radius:0;}.team-vision{font-size:16px}}
 /* Work page: project details */
 .portfolio-project{margin:-6px 0 12px!important;font-weight:700;font-size:14px!important;color:var(--accent)!important}
 .portfolio-tags{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .portfolio-tags li{padding:5px 10px;border-radius:10px;font-size:12px;font-weight:700;color:var(--heading);
-  background:linear-gradient(135deg,var(--accent-soft),color-mix(in srgb,var(--au-2) 12%,transparent));border:1px solid var(--glass-edge)}
+  background:var(--accent-soft);border:1px solid var(--edge)}
 .portfolio-client{font-size:13px!important;margin:0 0 16px!important}
 .portfolio-client span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--soft)}
 /* long testimonials keep their paragraphs */
