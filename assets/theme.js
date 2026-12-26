@@ -21,7 +21,7 @@
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
       if (!meta.getAttribute("data-light")) meta.setAttribute("data-light", meta.getAttribute("content") || "");
-      meta.setAttribute("content", mode === "dark" ? "#050b18" : meta.getAttribute("data-light"));
+      meta.setAttribute("content", mode === "dark" ? "#0b1424" : meta.getAttribute("data-light"));
     }
     label(mode);
   }

@@ -1,0 +1,69 @@
+/* Small site widgets: floating WhatsApp button, spam trap, 404 page. */
+.wa-float{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:1400;
+  display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 16px 0 12px;border-radius:8px;color:#fff;font:700 14px/1 'DM Sans',sans-serif;
+  background:#0b7a3e;border:1px solid rgba(255,255,255,.3);
+  transition:transform .3s var(--ease),box-shadow .3s}
+.wa-float svg{width:28px;height:28px;flex:0 0 28px}
+.wa-float:hover{background:#086432}
+.wa-float:active{transform:scale(.95)}
+html.pn-open .wa-float{visibility:hidden}
+@media (max-width:760px){
+  .wa-float{bottom:calc(88px + env(safe-area-inset-bottom));right:14px;width:54px;height:54px;padding:0;justify-content:center}
+  .wa-float .wa-text{display:none}
+}
+@media print{.wa-float{display:none!important}}
+/* spam trap: hidden from people, filled in only by bots */
+.hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+/* 404 */
+.not-found .hero-actions{margin-top:26px}
+/* footer social links */
+.footer-social{display:flex;gap:10px}
+.footer-social a{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;color:#e6eefa;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);transition:transform .3s var(--ease),background .3s,color .3s}
+.footer-social a:hover{background:#1877f2;color:#fff;border-color:transparent}
+.footer-social svg{width:20px;height:20px}
+/* About: leadership */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,320px));gap:18px}
+.team-card{overflow:hidden;padding:0;background:var(--panel);
+  border:1px solid var(--edge);border-radius:var(--r);transition:transform .35s var(--ease),box-shadow .35s}
+.team-card picture{display:block;overflow:hidden;aspect-ratio:4/5;background:#fff}
+.team-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .8s var(--ease)}
+.team-info{padding:20px 22px 22px;position:relative}
+.team-info::before{content:"";position:absolute;top:0;left:22px;width:40px;height:4px;border-radius:4px;background:var(--orange);transform:translateY(-50%)}
+.team-info h3{font-size:21px;margin:6px 0 2px}
+.team-role{margin:0 0 14px;font-size:14px;font-weight:700;color:var(--accent)}
+@media (max-width:600px){.team-grid{grid-template-columns:1fr}.team-card{max-width:420px}}
+/* one leader: a wide card */
+.team-grid:has(> .team-card:only-child){grid-template-columns:minmax(0,860px)}
+.team-card:only-child{display:grid;grid-template-columns:minmax(220px,320px) 1fr;align-items:center}
+.team-card:only-child .team-info{padding:36px 40px}
+.team-card:only-child .team-info::before{left:40px;top:0;transform:none;display:none}
+.team-card:only-child h3{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;margin:0 0 6px}
+.team-card:only-child .team-role{font-size:16px;margin-bottom:26px}
+.team-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+@media (max-width:700px){.team-card:only-child{grid-template-columns:1fr}.team-card:only-child .team-info{padding:24px 22px}.team-actions .btn{width:100%}}
+/* founder profile */
+.team-card:only-child{align-items:start}
+.team-card:only-child picture{aspect-ratio:4/5;margin:28px 0 28px 28px;border-radius:8px;}
+.team-bio p{color:var(--muted);font-size:15px;margin:0 0 14px}
+.tp-label{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--soft);margin-bottom:10px}
+.team-philosophy{margin:22px 0 18px}
+.team-philosophy ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.team-philosophy li{padding:8px 14px;border-radius:12px;font-weight:700;font-size:14px;color:var(--heading);
+  background:var(--accent-soft);border:1px solid var(--edge)}
+.team-vision{margin:0 0 26px;padding:18px 20px 18px 22px;border-radius:0;border-left:4px solid var(--orange);
+  background:var(--panel-soft);font:600 17px/1.55 'Manrope',sans-serif;color:var(--heading)}
+@media (max-width:700px){.team-card:only-child picture{margin:0;border-radius:0;}.team-vision{font-size:16px}}
+/* Work page: project details */
+.portfolio-project{margin:-6px 0 12px!important;font-weight:700;font-size:14px!important;color:var(--accent)!important}
+.portfolio-tags{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.portfolio-tags li{padding:5px 10px;border-radius:10px;font-size:12px;font-weight:700;color:var(--heading);
+  background:var(--accent-soft);border:1px solid var(--edge)}
+.portfolio-client{font-size:13px!important;margin:0 0 16px!important}
+.portfolio-client span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--soft)}
+/* long testimonials keep their paragraphs */
+.testimonial blockquote{white-space:pre-line}
+.testimonial-grid:has(> .testimonial:only-child){grid-template-columns:minmax(0,900px)}
+.testimonial:only-child{padding:36px 40px}
+.testimonial:only-child blockquote{font-size:17px}
+@media (max-width:600px){.testimonial:only-child{padding:26px 22px}.testimonial:only-child blockquote{font-size:15.5px}}

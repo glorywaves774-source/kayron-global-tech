@@ -3,8 +3,7 @@ KAYRON GLOBAL TECH SERVICES — WEBSITE + ADMIN MVP
 Public pages: Home, About, Services, Products, Work (portfolio), Contact, Privacy notice.
 
 DESIGN
-Plain, flat design in the logo's navy, blue and orange, set in Archivo (stored in assets/fonts, SIL Open Font License). All public pages use one stylesheet, assets/site.css; assets/phone-nav.js runs the phone menu and assets/theme.js the light/dark switch in the footer. The admin uses styles.css, mobile.css and admin.css. Logos and icons are in assets/brand/.
-The software list on the home page and the prices in it are written in index.html; change them there as well as in tools/seo-content.js.
+Flat look: solid backgrounds and bordered panels, light/dark switch on every page (follows the device until chosen), gentle scroll animations (switched off for visitors who ask for reduced motion), slide-in phone menu and bottom tab bar. Files: assets/styles.css (look and motion), assets/phone-nav.css + phone-nav.js (phone menu), assets/mobile.css (phones, loaded last), assets/theme.js (light/dark), assets/admin.css (admin). Logos and icons are in assets/brand/.
 Private admin: /admin.html
 Backend: Node.js built-in HTTP server; JSON data store; password-protected admin session.
 
